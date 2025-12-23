@@ -3,7 +3,16 @@ set -e
 
 DOTFILES="$HOME/dotfiles"
 
-ln -sf "$DOTFILES/.zshrc" "$HOME/.zshrc"
-ln -sf "$DOTFILES/.vimrc" "$HOME/.vimrc"
+OS="$(uname -s)"
 
-echo "Dotfiles installed."
+ln -sf "$DOTFILES/zsh/zshrc" "$HOME/.zshrc"
+ln -sf "$DOTFILES/vim/vimrc" "$HOME/.vimrc"
+
+if [[ "$OS" == "Darwin" ]]; then
+  ln -sf "$DOTFILES/zsh/mac.zsh" "$HOME/.zshrc.os"
+elif [[ "$OS" == "Linux" ]]; then
+  ln -sf "$DOTFILES/zsh/linux.zsh" "$HOME/.zshrc.os"
+fi
+
+echo "Dotfiles installed for $OS"
+
